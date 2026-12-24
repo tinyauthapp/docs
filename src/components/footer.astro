@@ -1,0 +1,8 @@
+---
+import AstroFooter from "@astrojs/starlight/components/Footer.astro";
+---
+
+{Astro.locals.starlightRoute.toc && (
+    <div id="carbon-mobile" class="lg:sl-hidden print:hidden" data-pagefind-ignore></div>
+)}
+<AstroFooter />

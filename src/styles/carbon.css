@@ -1,0 +1,101 @@
+#carbon-wrapper {
+    margin-top: 2rem;
+    min-height: 280px;
+}
+
+#carbon-adblock-content {
+    border: 1px dashed var(--sl-color-blue);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    font-size: small;
+    animation: delay-carbon-fallback 0s 1.5s backwards;
+}
+
+@keyframes delay-carbon-fallback {
+    from {
+        visibility: hidden;
+    }
+}
+
+#carbon-adblock-content a {
+    display: inline;
+    font-size: inherit;
+    text-decoration: underline;
+}
+
+#carbon-wrapper:has(#carbonads) #carbon-adblock-content {
+    display: none;
+}
+
+#carbon-ad-content:has(#carbonads) {
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    padding: 1rem;
+}
+
+#carbon-mobile {
+    max-width: 26rem;
+    margin-inline: auto;
+
+    &:not(:has(#carbonads)) {
+        display: none;
+    }
+
+    #carbon-ad-content {
+        padding: 0.75rem;
+    }
+
+    #carbon-responsive {
+        --carbon-max-char: 14ch;
+
+        .carbon-responsive-wrap {
+            align-items: center;
+        }
+
+        .carbon-img-large {
+            flex-basis: 100px;
+        }
+    }
+}
+
+#carbonads #carbon-responsive {
+    --carbon-text-color: var(--sl-color-text);
+
+    .carbon-responsive-wrap {
+        justify-content: center;
+    }
+
+    .carbon-responsive-wrap:not(.carbon-responsive-wrap-bg) {
+        background-color: transparent;
+        border: 0;
+        padding: 0;
+    }
+
+    .carbon-responsive-wrap-bg,
+    .carbon-img img {
+        border-radius: 0.375rem;
+    }
+}
+
+#carbonads #carbon-cover .carbon-footer {
+    button {
+        background-color: var(--sl-color-gray-6);
+    }
+
+    button:is(:hover, :focus-visible) {
+        background-color: var(--sl-color-gray-5);
+    }
+
+    button > svg {
+        stroke: var(--sl-color-text);
+    }
+
+    .carbon-share {
+        background-color: var(--sl-color-bg);
+        border-color: var(--sl-color-gray-5);
+    }
+
+    .carbon-share ul {
+        color: var(--sl-color-text);
+    }
+}
