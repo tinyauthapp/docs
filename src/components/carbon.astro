@@ -1,0 +1,33 @@
+---
+import "../styles/carbon.css";
+---
+
+<div id="carbon-wrapper">
+    <div id="carbon-adblock-content">
+        <p>Looks like your ad blocker worked.</p>
+        <p class="sl-markdown-content">We use developer-oriented advertisements that meets the <a href="https://acceptableads.com/standard" target="_blank">Acceptable ADs Standard</a>.</p>
+        <p>Please consider disabling your ad blocker for this site.</p>
+    </div>
+    <div id="carbon-ad-content"></div>
+</div>
+
+<script>
+    const sidebar = document.getElementById("carbon-wrapper");
+    const mobile = document.getElementById("carbon-mobile");
+    const ad = document.getElementById("carbon-ad-content");
+
+    if (sidebar && mobile && ad) {
+        // Match Starlight's right sidebar breakpoint and move the same ad on resize.
+        const desktop = matchMedia("(min-width: 72rem)");
+        const placeAd = () => (desktop.matches ? sidebar : mobile).append(ad);
+        placeAd();
+        desktop.addEventListener("change", placeAd);
+
+        const format = desktop.matches ? "cover" : "responsive";
+        const script = document.createElement("script");
+        script.id = "_carbonads_js";
+        script.async = true;
+        script.src = `https://cdn.carbonads.com/carbon.js?serve=CWBIC53N&placement=tinyauthapp&format=${format}`;
+        ad.append(script);
+    }
+</script>

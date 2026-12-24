@@ -31,6 +31,10 @@ export default defineConfig({
         "./src/styles/4-to-5.css",
         "./src/styles/tools.css",
       ],
+      components: {
+        Footer: "./src/components/footer.astro",
+        TableOfContents: "./src/components/table-of-contents.astro",
+      },
       title: "Tinyauth",
       credits: true,
       logo: {
