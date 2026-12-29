@@ -157,7 +157,14 @@ spec:
   rules:
   - to:
     - operation:
-        hosts: ["myapp.example.com"]
+        hosts: ["myapp.example.com", "myapp.example.com:*"]
 ```
+
+:::caution
+List each protected hostname twice in `hosts`, once on its own and once with `:*` appended.
+Without the second entry, Istio can route requests that include a port in the `Host` header
+without asking Tinyauth to authorize them.
+See Istio's [Writing Host Match Policies](https://istio.io/latest/docs/ops/best-practices/security/#writing-host-match-policies) for details.
+:::
 
 For more information, refer to the Istio [External Authorization](https://istio.io/latest/docs/tasks/security/authorization/authz-custom/) and [Authorization Policy](https://istio.io/latest/docs/reference/config/security/authorization-policy/) documentation.
