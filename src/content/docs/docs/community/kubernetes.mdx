@@ -157,7 +157,7 @@ spec:
   rules:
   - to:
     - operation:
-        hosts: ["myapp.example.com"]
+        hosts: ["myapp.example.com", "myapp.example.com:*"]
 ```
 
 For more information, refer to the Istio [External Authorization](https://istio.io/latest/docs/tasks/security/authorization/authz-custom/) and [Authorization Policy](https://istio.io/latest/docs/reference/config/security/authorization-policy/) documentation.
